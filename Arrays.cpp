@@ -4161,3 +4161,35 @@ int scoreOfParentheses(string s) {
         }
         return st.top();
     }
+
+//1544 Make the Stirng Great
+//bruteforce
+ string makeGood(string s) {
+        bool found = true;
+
+        while (found) {
+            found = false;
+            for (int i = 0; i + 1 < s.size(); i++) {
+                if (abs(s[i] - s[i + 1]) == 32) {
+                    s.erase(i, 2);
+                    found = true;
+                    break;
+                }
+            }
+        }
+        return s;
+    }
+//optimal(stack)
+string makeGood(string s) {
+        string st = "";
+
+        for (char c : s) {
+            if (!st.empty() && abs(st.back() - c) == 32) {
+                st.pop_back();
+            }
+            else {
+                st.push_back(c);
+            }
+        }
+        return st;
+    }
