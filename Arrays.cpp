@@ -4193,3 +4193,43 @@ string makeGood(string s) {
         }
         return st;
     }
+
+//1700 Number of Students Unable to Eat Lunch
+//bruteforce
+int countStudents(vector<int>& students, vector<int>& sandwiches) {
+        queue<int> q;
+        for (int x : students) {
+            q.push(x);
+        }
+        int i = 0;
+        int unable = 0;
+
+        while (!q.empty() && unable < q.size()) {
+            if (q.front() == sandwiches[i]) {
+                q.pop();
+                i++;
+                unable = 0;
+            }
+            else {
+                q.push(q.front());
+                q.pop();
+                unable++;
+            }
+        }
+        return q.size();
+    }
+//optimal(Counting)
+int countStudents(vector<int>& students, vector<int>& sandwiches) {
+        int count[2] = {0, 0};
+        for (int x : students) {
+            count[x]++;
+        }
+        for (int s : sandwiches) {
+
+            if (count[s] == 0) {
+                break;
+            }
+            count[s]--;
+        }
+        return count[0] + count[1];
+    }
