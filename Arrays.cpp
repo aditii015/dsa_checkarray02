@@ -4233,3 +4233,35 @@ int countStudents(vector<int>& students, vector<int>& sandwiches) {
         }
         return count[0] + count[1];
     }
+
+//1475 Final Prices with a Special Discount in a Shop
+//bruteforce(loop)
+vector<int> finalPrices(vector<int>& prices) {
+        int n = prices.size();
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+
+                if (prices[j] <= prices[i]) {
+                    prices[i] -= prices[j];
+                    break;
+                }
+            }
+        }
+        return prices;
+    }
+//optimal(stack)
+vector<int> finalPrices(vector<int>& prices) {
+        stack<int> st;
+        int n = prices.size();
+
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && prices[st.top()] >= prices[i]) {
+                int idx = st.top();
+                st.pop();
+
+                prices[idx] -= prices[i];
+            }
+            st.push(i);
+        }
+        return prices;
+    }
