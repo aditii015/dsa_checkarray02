@@ -4265,3 +4265,29 @@ vector<int> finalPrices(vector<int>& prices) {
         }
         return prices;
     }
+
+//2390 Removing Stars from a String 
+//bruteforce(TLE)
+string removeStars(string s) {
+         while (s.find('*') != string::npos) {
+
+            int i = s.find('*');
+
+            s.erase(i, 1);
+            s.erase(i - 1, 1);
+        }
+        return s;
+    }
+//optimal
+string removeStars(string s) {
+        string st = "";
+        for (char c : s) {
+            if (c == '*') {
+                st.pop_back();
+            }
+            else {
+                st.push_back(c);
+            }
+        }
+        return st;
+    }
